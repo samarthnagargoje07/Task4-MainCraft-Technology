@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+</head>
+<body>
+
+<h1>Admin Dashboard</h1>
+
+<form action="/logout" method="post">
+    <button type="submit">Logout</button>
+</form>
+
+<br><br>
+
+<table border="1" id="tbl">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Message</th>
+        </tr>
+    </thead>
+    <tbody></tbody>
+</table>
+
+<script>
+fetch('/contacts')
+.then(response => response.json())
+.then(data => {
+
+    const body = document.querySelector("#tbl tbody");
+
+    data.forEach(contact => {
+        body.innerHTML += `
+        <tr>
+            <td>${contact.id}</td>
+            <td>${contact.name}</td>
+            <td>${contact.email}</td>
+            <td>${contact.message}</td>
+        </tr>`;
+    });
+
+});
+</script>
+
+</body>
+</html>
